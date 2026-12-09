@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="TaskFlow - Gerenciador de tarefas moderno e profissional."
+    >
+
+    <title>TaskFlow | Gerenciador de Tarefas</title>
+
+
+   <link rel="icon" href="./img/favicon.png?v=2" type="image/png">
+
+
+    <!-- =========================
+         GOOGLE FONTS
+    ========================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================
+         FONT AWESOME
+    ========================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+
+    <!-- =========================
+         CSS
+    ========================== -->
+
+    <link
+        rel="stylesheet"
+        href="CSS/style.css"
+    >
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script
+        src="js/script.js"
+        defer
+    ></script>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         BACKGROUND DECORATION
+    ========================== -->
+
+    <div class="background-decoration decoration-one"></div>
+
+    <div class="background-decoration decoration-two"></div>
+
+
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================== -->
+
+    <main class="todo-container">
+
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <header class="app-header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h1>
+                        TaskFlow
+                    </h1>
+
+                    <p>
+                        Organize. Execute. Evolua.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="theme-toggle"
+                class="icon-button"
+                type="button"
+                aria-label="Alternar tema"
+            >
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+        </header>
+
+
+
+        <!-- =========================
+             DASHBOARD
+        ========================== -->
+
+        <section class="dashboard">
+
+
+            <!-- TOTAL -->
+
+            <article class="stat-card">
+
+                <div class="stat-icon">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="stat-label">
+                        Total
+                    </span>
+
+                    <strong id="total-todos">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CONCLUÍDAS -->
+
+            <article class="stat-card">
+
+                <div class="stat-icon success">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="stat-label">
+                        Concluídas
+                    </span>
+
+                    <strong id="completed-todos">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- PENDENTES -->
+
+            <article class="stat-card">
+
+                <div class="stat-icon warning">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="stat-label">
+                        Pendentes
+                    </span>
+
+                    <strong id="pending-todos">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ATRASADAS -->
+
+            <article class="stat-card">
+
+                <div class="stat-icon danger">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="stat-label">
+                        Atrasadas
+                    </span>
+
+                    <strong id="overdue-todos">
+                        0
+                    </strong>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =========================
+             PRODUTIVIDADE
+        ========================== -->
+
+        <section class="productivity-card">
+
+
+            <div class="productivity-header">
+
+                <div>
+
+                    <span>
+                        Produtividade
+                    </span>
+
+                    <h2 id="progress-percent">
+                        0%
+                    </h2>
+
+                </div>
+
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    id="progress-fill"
+                    class="progress-fill"
+                ></div>
+
+            </div>
+
+
+            <p id="progress-text">
+                Nenhuma tarefa criada ainda.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             FORMULÁRIO
+        ========================== -->
+
+        <form id="todo-form">
+
+
+            <!-- CAMPO PRINCIPAL -->
+
+            <div class="input-main">
+
+                <i class="fa-solid fa-plus"></i>
+
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="O que precisa ser feito?"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+
+            <!-- OPÇÕES -->
+
+            <div class="task-options">
+
+
+                <!-- PRIORIDADE -->
+
+                <div class="select-wrapper">
+
+                    <i class="fa-solid fa-flag"></i>
+
+                    <select id="priority-select">
+
+                        <option value="medium">
+                            Prioridade média
+                        </option>
+
+                        <option value="high">
+                            Prioridade alta
+                        </option>
+
+                        <option value="low">
+                            Prioridade baixa
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CATEGORIA -->
+
+                <div class="select-wrapper">
+
+                    <i class="fa-solid fa-tag"></i>
+
+                    <select id="category-select">
+
+                        <option value="programacao">
+                            Programação
+                        </option>
+
+                        <option value="faculdade">
+                            Faculdade
+                        </option>
+
+                        <option value="trabalho">
+                            Trabalho
+                        </option>
+
+                        <option value="pessoal">
+                            Pessoal
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- DATA -->
+
+                <div class="select-wrapper">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <input
+                        type="date"
+                        id="date-input"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BOTÃO -->
+
+            <button
+                type="submit"
+                class="primary-button"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Adicionar tarefa
+
+            </button>
+
+        </form>
+
+
+
+        <!-- =========================
+             FORMULÁRIO DE EDIÇÃO
+        ========================== -->
+
+        <form
+            id="edit-form"
+            class="edit-form hide"
+        >
+
+
+            <div class="edit-header">
+
+                <div>
+
+                    <span>
+                        Editando tarefa
+                    </span>
+
+                    <h2>
+                        Atualizar tarefa
+                    </h2>
+
+                </div>
+
+
+                <i class="fa-solid fa-pen"></i>
+
+            </div>
+
+
+
+            <div class="input-main">
+
+                <i class="fa-solid fa-pen"></i>
+
+                <input
+                    type="text"
+                    id="edit-input"
+                    placeholder="Nome da tarefa"
+                >
+
+            </div>
+
+
+
+            <div class="task-options">
+
+
+                <!-- PRIORIDADE -->
+
+                <div class="select-wrapper">
+
+                    <i class="fa-solid fa-flag"></i>
+
+                    <select id="edit-priority">
+
+                        <option value="medium">
+                            Prioridade média
+                        </option>
+
+                        <option value="high">
+                            Prioridade alta
+                        </option>
+
+                        <option value="low">
+                            Prioridade baixa
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CATEGORIA -->
+
+                <div class="select-wrapper">
+
+                    <i class="fa-solid fa-tag"></i>
+
+                    <select id="edit-category">
+
+                        <option value="programacao">
+                            Programação
+                        </option>
+
+                        <option value="faculdade">
+                            Faculdade
+                        </option>
+
+                        <option value="trabalho">
+                            Trabalho
+                        </option>
+
+                        <option value="pessoal">
+                            Pessoal
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- DATA -->
+
+                <div class="select-wrapper">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <input
+                        type="date"
+                        id="edit-date"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <div class="edit-actions">
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Salvar alterações
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="cancel-edit-btn"
+                    class="secondary-button"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancelar
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- =========================
+             TOOLBAR
+        ========================== -->
+
+        <section class="toolbar">
+
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Pesquisar tarefas..."
+                    autocomplete="off"
+                >
+
+
+                <button
+                    type="button"
+                    id="erase-button"
+                    title="Limpar pesquisa"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+
+            <div class="filter-container">
+
+                <div class="select-wrapper">
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    <select id="filter-select">
+
+                        <option value="all">
+                            Todas
+                        </option>
+
+                        <option value="done">
+                            Concluídas
+                        </option>
+
+                        <option value="todo">
+                            Pendentes
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FILTROS AVANÇADOS
+        ========================== -->
+
+        <section class="advanced-filters">
+
+
+            <div class="select-wrapper">
+
+                <i class="fa-solid fa-flag"></i>
+
+                <select id="priority-filter">
+
+                    <option value="all">
+                        Todas prioridades
+                    </option>
+
+                    <option value="high">
+                        Alta
+                    </option>
+
+                    <option value="medium">
+                        Média
+                    </option>
+
+                    <option value="low">
+                        Baixa
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="select-wrapper">
+
+                <i class="fa-solid fa-tag"></i>
+
+                <select id="category-filter">
+
+                    <option value="all">
+                        Todas categorias
+                    </option>
+
+                    <option value="programacao">
+                        Programação
+                    </option>
+
+                    <option value="faculdade">
+                        Faculdade
+                    </option>
+
+                    <option value="trabalho">
+                        Trabalho
+                    </option>
+
+                    <option value="pessoal">
+                        Pessoal
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="select-wrapper">
+
+                <i class="fa-solid fa-arrow-down-wide-short"></i>
+
+                <select id="sort-select">
+
+                    <option value="newest">
+                        Mais recentes
+                    </option>
+
+                    <option value="oldest">
+                        Mais antigas
+                    </option>
+
+                    <option value="due">
+                        Prazo
+                    </option>
+
+                    <option value="priority">
+                        Prioridade
+                    </option>
+
+                </select>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             LISTA DE TAREFAS
+        ========================== -->
+
+        <section class="tasks-section">
+
+
+            <div class="tasks-header">
+
+                <div>
+
+                    <span>
+                        Suas tarefas
+                    </span>
+
+                    <h2>
+
+                        <span id="task-counter">
+                            0
+                        </span>
+
+                        tarefas
+
+                    </h2>
+
+                </div>
+
+
+                <i class="fa-solid fa-layer-group"></i>
+
+            </div>
+
+
+
+            <div id="todo-list"></div>
+
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                id="empty-state"
+                class="empty-state"
+            >
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-clipboard-check"></i>
+
+                </div>
+
+
+                <h3>
+                    Tudo tranquilo por aqui
+                </h3>
+
+
+                <p>
+                    Crie sua primeira tarefa e comece a organizar seu dia.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer>
+
+            <p>
+                TaskFlow V4
+            </p>
+
+            <span>
+                Projeto Front-end • JavaScript
+            </span>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+        id="toast"
+        class="toast"
+    >
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toast-message">
+            Operação realizada!
+        </span>
+
+    </div>
+
+</body>
+
+</html>
