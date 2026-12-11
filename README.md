@@ -2,7 +2,7 @@
 
 > **Organize. Execute. Evolua.**
 
-TaskFlow é um gerenciador de tarefas moderno e profissional, desenvolvido como projeto front-end com JavaScript puro. Ele ajuda a organizar o dia a dia, acompanhar prazos e medir a produtividade em um painel simples e direto.
+TaskFlow é um gerenciador de tarefas moderno e profissional, desenvolvido como projeto front-end com JavaScript puro. Ele ajuda a organizar o dia a dia, acompanhar prazos e medir a produtividade em um painel simples e direto, com suporte a modo escuro e claro.
 
 🔗 **Demo online:** https://taskflow.projetojoaopro.com.br/
 
@@ -10,8 +10,16 @@ TaskFlow é um gerenciador de tarefas moderno e profissional, desenvolvido como 
 
 ## 📸 Preview
 
-<!-- Adicione um print ou GIF do projeto, por exemplo: -->
-<!-- ![TaskFlow](./assets/preview.png) -->
+<table>
+  <tr>
+    <td align="center"><b>🌙 Modo escuro</b></td>
+    <td align="center"><b>☀️ Modo claro</b></td>
+  </tr>
+  <tr>
+    <td><img src="./assets/preview-dark.png" alt="TaskFlow no modo escuro" width="100%"></td>
+    <td><img src="./assets/preview-light.png" alt="TaskFlow no modo claro" width="100%"></td>
+  </tr>
+</table>
 
 ---
 
@@ -21,10 +29,13 @@ TaskFlow é um gerenciador de tarefas moderno e profissional, desenvolvido como 
 - **Marcar tarefas como concluídas**
 - **Prioridades:** alta, média e baixa
 - **Categorias:** Programação, Faculdade, Trabalho e Pessoal
+- **Prazo** definido por data para cada tarefa
 - **Painel de estatísticas:** total, concluídas, pendentes e atrasadas
-- **Indicador de produtividade** em porcentagem
+- **Indicador de produtividade** em porcentagem, com barra de progresso
+- **Busca de tarefas** por texto
 - **Filtros** por status (todas, concluídas, pendentes), prioridade e categoria
 - **Ordenação** por mais recentes, mais antigas, prazo e prioridade
+- **Modo escuro e claro** com botão de alternância no topo
 - **Feedback visual** para cada operação realizada
 - **Estado vazio** amigável quando ainda não há tarefas
 
@@ -35,9 +46,6 @@ TaskFlow é um gerenciador de tarefas moderno e profissional, desenvolvido como 
 - HTML5
 - CSS3
 - JavaScript (ES6+)
-
-<!-- Se usar localStorage para salvar as tarefas, adicione: -->
-<!-- - Persistência dos dados com `localStorage` -->
 
 ---
 
@@ -59,9 +67,11 @@ Não é necessário instalar dependências nem rodar build. Basta abrir o `index
 
 ## 📁 Estrutura do projeto
 
-<!-- Ajuste conforme a sua estrutura real -->
 ```
 taskflow/
+├── assets/
+│   ├── preview-dark.png
+│   └── preview-light.png
 ├── index.html
 ├── css/
 │   └── style.css
@@ -79,7 +89,8 @@ Projeto criado para praticar e demonstrar:
 - Manipulação do DOM
 - Lógica de programação com JavaScript
 - CRUD no front-end
-- Filtros, ordenação e cálculo de métricas
+- Filtros, busca, ordenação e cálculo de métricas
+- Alternância de temas (dark/light mode)
 - Layout responsivo e interface moderna
 
 ---
@@ -87,7 +98,6 @@ Projeto criado para praticar e demonstrar:
 ## 🔮 Próximos passos
 
 - [ ] Notificações de prazo próximo
-- [ ] Modo escuro/claro
 - [ ] Exportar e importar tarefas
 - [ ] Versão com back-end e autenticação
 
