@@ -16,8 +16,8 @@ TaskFlow é um gerenciador de tarefas moderno e profissional, desenvolvido como 
     <td align="center"><b>☀️ Modo claro</b></td>
   </tr>
   <tr>
-    <td><img src="./assets/preview-dark.png" alt="TaskFlow no modo escuro" width="100%"></td>
-    <td><img src="./assets/preview-light.png" alt="TaskFlow no modo claro" width="100%"></td>
+    <td><img src="./img/taskflow.projetojoaopro.preview1.png" alt="TaskFlow no modo escuro" width="100%"></td>
+    <td><img src="./img/taskflow.projetojoaopro.preview2.png" alt="TaskFlow no modo claro" width="100%"></td>
   </tr>
 </table>
 
@@ -69,9 +69,9 @@ Não é necessário instalar dependências nem rodar build. Basta abrir o `index
 
 ```
 taskflow/
-├── assets/
-│   ├── preview-dark.png
-│   └── preview-light.png
+├── img/
+│   ├── taskflow.projetojoaopro.preview1.png
+│   └── taskflow.projetojoaopro.preview2.png
 ├── index.html
 ├── css/
 │   └── style.css
